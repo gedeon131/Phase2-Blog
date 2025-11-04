@@ -1,0 +1,445 @@
+[
+ {
+  "title": "Comprendre Optional Chaining en JavaScript",
+  "author": "Gedeon Freycinet",
+  "date": "2025-09-20",
+  "content": [
+    "Introduit avec la norme ECMAScript 2020, l'opérateur d'enchaînement optionnel (ou `Optional Chaining`) est une fonctionnalité très attendue qui permet d'accéder plus facilement aux propriétés profondément imbriquées d'un objet sans avoir à effectuer plusieurs vérifications manuelles.",
+    
+    "En JavaScript, accéder à une propriété sur un objet `undefined` ou `null` provoque une erreur de type (`TypeError`). Par exemple : `utilisateur.profil.nom` lèvera une erreur si `profil` n'existe pas. Grâce à l'opérateur `?.`, on peut écrire : `utilisateur?.profil?.nom` et obtenir `undefined` en toute sécurité.",
+    
+    "Cette écriture est particulièrement utile dans les cas où les objets sont partiellement construits ou issus de sources externes (ex. : données API). Elle améliore considérablement la lisibilité et la concision du code.",
+    
+    "Voici un exemple pratique :",
+    "`const utilisateur = { nom: 'Alice', profil: null };`",
+    "`console.log(utilisateur.profil.nom);` // ❌ TypeError",
+    "`console.log(utilisateur?.profil?.nom);` // ✅ undefined",
+    
+    "L’opérateur `?.` peut aussi être utilisé avec des appels de fonction : `utilisateur?.getNom?.()`, ou pour accéder à des éléments de tableau : `utilisateur?.amis?.[0]?.nom`.",
+    
+    "Attention cependant : `?.` **ne supprime pas les erreurs de logique**. Si vous essayez d’accéder à des données qui doivent absolument être présentes, vous devriez toujours valider leur existence ou générer une erreur personnalisée.",
+    
+    "À ne pas confondre avec l’opérateur logique `||` ou `??`, qui servent à gérer les valeurs par défaut. Par exemple :",
+    "`const nom = utilisateur?.nom || 'Anonyme';`",
+    
+    "Cette fonctionnalité s’inscrit dans une série d'améliorations modernes de JavaScript visant à réduire le code boilerplate et à faciliter le développement, surtout dans les projets complexes (applications front-end, SPAs, APIs dynamiques).",
+    
+    "En résumé, l'optional chaining est un outil indispensable pour écrire du code plus propre, plus robuste et plus tolérant aux structures de données incertaines. Adoptez-le dès maintenant dans vos projets pour gagner en efficacité !"
+  ]
+}
+,
+  {
+  "title": "Découvrir les fonctions fléchées (Arrow Functions)",
+  "author": "Wyclef Jean",
+  "date": "2025-06-06",
+  "content": [
+    "Les fonctions fléchées, introduites avec ECMAScript 6 (ES6), sont une nouvelle syntaxe pour déclarer des fonctions anonymes de manière plus concise. Elles sont devenues très populaires en raison de leur simplicité et de leur efficacité, notamment dans le développement front-end moderne.",
+    
+    "Syntaxe de base : `const addition = (a, b) => a + b;` Cette écriture équivaut à : `function addition(a, b) { return a + b; }`. Dans ce cas, la valeur est automatiquement retournée (implicite) sans utiliser le mot-clé `return`.",
+    
+    "Les fonctions fléchées sont très utiles dans les fonctions de rappel (callbacks), les méthodes `map()`, `filter()`, `reduce()` ou encore dans les promesses (`.then()`, `.catch()`). Par exemple :",
+    "`const noms = ['Anna', 'Bob', 'Clara'];`",
+    "`const longueurs = noms.map(nom => nom.length); // [4, 3, 5]`",
+    
+    "Mais attention ! Les fonctions fléchées n’ont **pas leur propre `this`**. Cela signifie que dans un contexte orienté objet, elles héritent du `this` de leur environnement lexical. C’est très pratique pour éviter certains pièges, mais cela les rend **inadaptées pour certaines méthodes d’objets**.",
+    
+    "Exemple problématique :",
+    "`const personne = { nom: 'Alice', direBonjour: () => console.log('Bonjour, je suis ' + this.nom) };`",
+    "`personne.direBonjour(); // Bonjour, je suis undefined`",
+    
+    "Dans cet exemple, `this.nom` ne fait pas référence à l’objet `personne` car la fonction fléchée ne lie pas `this` au moment de son exécution. Pour résoudre ce problème, il faut utiliser une fonction classique ou bindé.",
+    
+    "Par ailleurs, les fonctions fléchées ne possèdent pas de `prototype`, ne peuvent pas être utilisées comme **constructeurs** (`new MaFonction()`) et n'ont pas non plus accès à `arguments` (le pseudo-tableau des paramètres).",
+    
+    "Cela dit, elles restent **idéales pour des fonctions courtes**, des expressions immédiates, des callbacks propres et lisibles. Elles réduisent le code verbeux, surtout dans les fonctions anonymes.",
+    
+    "En résumé, utilisez les fonctions fléchées pour simplifier vos callbacks, itérations et petits traitements, mais préférez les fonctions classiques dès que vous avez besoin de contrôler le `this`, le `prototype` ou le `constructeur`.",
+    
+    "👉 Astuce : lorsque vous hésitez entre une fonction fléchée et une fonction classique, posez-vous la question suivante : « Ai-je besoin d’un contexte (`this`) ? » Si oui, évitez la flèche."
+  ]
+}
+,
+  {
+  "title": "Async / Await : la magie du code asynchrone",
+  "author": "LORMEUS Youse-cluny",
+  "date": "2025-04-26",
+  "content": [
+    "En JavaScript moderne, `async` et `await` représentent une façon simple et élégante de travailler avec du code asynchrone, notamment lorsqu'on effectue des appels réseau, des opérations de lecture/écriture ou des délais temporisés.",
+    
+    "Avant leur apparition, on utilisait principalement des **callbacks** ou des **promesses (`.then()` / `.catch()`)** pour gérer les opérations asynchrones. Mais ces approches pouvaient rapidement rendre le code difficile à lire ou à maintenir, surtout lorsqu’il y avait plusieurs niveaux imbriqués.",
+    
+    "Avec `async` / `await`, le code asynchrone s’écrit de manière linéaire, presque comme du code synchrone, ce qui améliore la **lisibilité**, la **gestion des erreurs** et la **logique métier**.",
+    
+    "👉 Pour utiliser `await`, il faut que la fonction qui le contient soit marquée `async` :",
+    "`async function chargerDonnees() {`",
+    "  `const reponse = await fetch('https://api.example.com/data');`",
+    "  `const donnees = await reponse.json();`",
+    "  `console.log(donnees);`",
+    "`}`",
+    "`chargerDonnees();`",
+    
+    "Dans cet exemple, JavaScript attend que la promesse retournée par `fetch()` soit résolue avant de passer à la ligne suivante. C'est très utile pour éviter les chaînes de `.then()` et rendre l'enchaînement d'étapes plus fluide.",
+    
+    "💡 Si une erreur se produit lors de l'exécution d'une promesse (ex. : serveur injoignable), elle doit être capturée avec un bloc `try...catch` pour éviter que l'application plante silencieusement.",
+    
+    "`async function charger() {`",
+    "  `try {`",
+    "    `const res = await fetch('https://api.fake.url');`",
+    "    `const data = await res.json();`",
+    "    `console.log(data);`",
+    "  } catch (error) {`",
+    "    `console.error('Erreur lors du chargement :', error);`",
+    "  }`",
+    "`}`",
+    
+    "✅ Avantages de `async` / `await` :",
+    "- Code plus clair et plus facile à lire",
+    "- Erreurs plus simples à gérer avec `try...catch`",
+    "- Moins de fonctions imbriquées et de `.then()` à chaîner",
+    
+    "⚠️ Limitations / pièges :",
+    "- `await` ne peut être utilisé qu’à **l’intérieur** d’une fonction `async`",
+    "- L’utilisation excessive de `await` dans des boucles peut ralentir inutilement le code si les appels ne dépendent pas les uns des autres. Utilisez `Promise.all()` dans ce cas.",
+    
+    "Exemple de mauvaise pratique :",
+    "`for (let url of urls) {`",
+    "  `await fetch(url); // exécution en série, lente`",
+    "`}`",
+    
+    "Bonne pratique :",
+    "`await Promise.all(urls.map(u => fetch(u))); // exécution en parallèle`",
+    
+    "🔚 En résumé, `async` et `await` sont aujourd’hui la méthode privilégiée pour écrire du JavaScript asynchrone. Ils apportent clarté, fiabilité et robustesse dans la gestion des appels réseau et des tâches asynchrones. Maîtriser cette syntaxe est indispensable pour tout développeur moderne."
+  ]
+}
+,
+ {
+  "title": "Manipuler le DOM avec JavaScript",
+  "author": "Duval Jean",
+  "date": "2025-05-22",
+  "content": [
+    "Le DOM (Document Object Model) est une interface de programmation essentielle qui représente la structure d’un document HTML ou XML sous forme d’un arbre hiérarchique. Chaque élément HTML devient un nœud que l'on peut parcourir, modifier ou supprimer via JavaScript.",
+    
+    "Manipuler le DOM signifie donc interagir dynamiquement avec le contenu, les styles, ou la structure de la page web sans la recharger. C’est la base de toute application web interactive : menus déroulants, animations, formulaires dynamiques, filtres, etc.",
+    
+    "JavaScript propose plusieurs méthodes pour sélectionner des éléments du DOM. Les plus courantes sont :",
+    "- `document.getElementById('id')` : sélectionne un élément par son ID.",
+    "- `document.querySelector('selector')` : sélectionne le premier élément correspondant à un sélecteur CSS.",
+    "- `document.querySelectorAll('selector')` : sélectionne tous les éléments correspondants, sous forme de NodeList.",
+    
+    "Exemple : pour changer le texte d’un titre `<h1>` :",
+    "`document.querySelector('h1').textContent = 'Bienvenue sur mon blog';`",
+    
+    "Vous pouvez aussi modifier les styles :",
+    "`const bouton = document.querySelector('button');`",
+    "`bouton.style.backgroundColor = 'blue';`",
+    "`bouton.style.color = 'white';`",
+    
+    "Il est également possible de manipuler les classes CSS :",
+    "- `element.classList.add('ma-classe')` pour ajouter une classe",
+    "- `element.classList.remove('ma-classe')` pour la retirer",
+    "- `element.classList.toggle('ma-classe')` pour basculer",
+    
+    "Pour créer de nouveaux éléments, on utilise :",
+    "`const paragraphe = document.createElement('p');`",
+    "`paragraphe.textContent = 'Ceci est un nouveau paragraphe.';`",
+    "`document.body.appendChild(paragraphe);`",
+    
+    "Il est aussi courant d’ajouter des **écouteurs d’événements** :",
+    "`document.querySelector('#monBouton').addEventListener('click', () => {`",
+    "  `alert('Bouton cliqué !');`",
+    "`});`",
+    
+    "💡 Astuce : évitez d’attendre que le DOM soit complètement chargé pour manipuler les éléments. Placez votre script à la fin du `body` ou utilisez l’événement `DOMContentLoaded` :",
+    "`document.addEventListener('DOMContentLoaded', () => { /* votre code */ });`",
+    
+    "❗ Attention aux erreurs fréquentes :",
+    "- Cibler un élément qui n'existe pas encore au moment du chargement (`null`)",
+    "- Modifier des propriétés en oubliant leur portée (`element.style.color = ...` au lieu de `element.color`)",
+    "- Utiliser `querySelectorAll()` sans transformer la NodeList si besoin d'utiliser `map`, `filter` ou `forEach` dans certains vieux navigateurs",
+    
+    "En résumé, le DOM est le cœur de toute application web dynamique. Le comprendre et le manipuler efficacement permet de créer des interfaces riches, interactives et conviviales. Maîtriser les sélections, les manipulations de structure et les événements est un passage obligé pour tout développeur JavaScript."
+  ]
+}
+,
+  {
+  "title": "Introduction à localStorage",
+  "author": "Anne Marie",
+  "date": "2025-01-21",
+  "content": [
+    "`localStorage` est une fonctionnalité de l’API Web Storage fournie par les navigateurs modernes. Elle permet de stocker localement des données sous forme de paires clé/valeur, directement dans le navigateur de l'utilisateur, sans requête vers un serveur.",
+    
+    "La principale caractéristique de `localStorage` est la **persistance** : les données enregistrées restent disponibles même après la fermeture ou le rechargement de la page. C’est idéal pour mémoriser les préférences d’un utilisateur, stocker temporairement des informations, ou créer des applications sans backend.",
+    
+    "💡 Syntaxe de base :",
+    "- Pour enregistrer : `localStorage.setItem('clé', 'valeur');`",
+    "- Pour lire : `localStorage.getItem('clé');`",
+    "- Pour supprimer une clé : `localStorage.removeItem('clé');`",
+    "- Pour vider tout le stockage : `localStorage.clear();`",
+    
+    "Par exemple, pour mémoriser le thème de l’utilisateur (mode sombre ou clair) :",
+    "`localStorage.setItem('theme', 'dark');`",
+    "`const theme = localStorage.getItem('theme');`",
+    "`document.body.classList.add(theme);`",
+    
+    "📌 Toutes les données stockées dans `localStorage` sont **de type string**. Si vous devez enregistrer un objet ou un tableau, vous devez le convertir avec `JSON.stringify()` et le retransformer avec `JSON.parse()` à la lecture.",
+    
+    "`const utilisateur = { nom: 'Alice', connecté: true };`",
+    "`localStorage.setItem('utilisateur', JSON.stringify(utilisateur));`",
+    "`const data = JSON.parse(localStorage.getItem('utilisateur'));`",
+    
+    "💼 Cas d’usage fréquents :",
+    "- Sauvegarder les préférences utilisateur (langue, thème, taille de texte)",
+    "- Créer un panier temporaire pour un e-commerce",
+    "- Retenir l’état d’un formulaire entre deux sessions",
+    "- Enregistrer les données d’une application monopage (SPA)",
+    
+    "⚠️ Limitations à connaître :",
+    "- Capacité limitée (~5 à 10 Mo selon le navigateur)",
+    "- Données accessibles en clair → **ne jamais stocker de mot de passe ou d'information sensible**",
+    "- `localStorage` est **synchrone** : une opération lourde peut bloquer l’interface",
+    
+    "🛡️ Sécurité :",
+    "- Le contenu de `localStorage` peut être consulté et modifié par n’importe quel script sur le même domaine. Évitez d’y stocker des données sensibles, même chiffrées.",
+    
+    "En résumé, `localStorage` est une solution simple, efficace et largement supportée pour stocker des informations persistantes côté client. Bien utilisée, elle permet d’améliorer l’expérience utilisateur tout en allégeant les appels serveurs. Pour les projets simples ou les prototypes, c’est un outil précieux à connaître et à maîtriser."
+  ]
+}
+,
+  {
+  "title": "Flexbox en CSS : positionnement moderne",
+  "author": "Donald Trump",
+  "date": "2025-03-21",
+  "content": [
+    "Flexbox, ou Flexible Box Layout, est un module CSS introduit pour simplifier la mise en page et le positionnement des éléments dans une interface web. Il permet de construire des mises en page **flexibles**, **fluides** et **responsive** sans avoir recours à des hacks complexes (comme les flottants ou les positionnements absolus).",
+    
+    "Le principe de base repose sur un **conteneur flexible** qui gère l’agencement de ses **éléments enfants** selon des règles simples. Pour activer Flexbox sur un élément, on lui applique `display: flex;`.",
+    
+    "Exemple :",
+    "`.conteneur {`",
+    "  `display: flex;`",
+    "  `justify-content: center;`",
+    "  `align-items: center;`",
+    "`}`",
+    
+    "Les propriétés principales de Flexbox sont divisées en deux groupes : celles du **conteneur** et celles des **éléments enfants**.",
+    
+    "🔹 Propriétés du conteneur (`display: flex;`) :",
+    "- `flex-direction` : définit la direction principale (ligne ou colonne)",
+    "- `justify-content` : aligne les éléments sur l’axe principal (gauche, centre, espace entre…)",
+    "- `align-items` : aligne les éléments sur l’axe secondaire (haut, bas, centre…)",
+    "- `gap` : définit l’espace entre les éléments sans utiliser de marges manuelles",
+    
+    "Exemple :",
+    "`display: flex; flex-direction: row; justify-content: space-between; align-items: center;`",
+    
+    "🔸 Propriétés des éléments enfants :",
+    "- `flex-grow` : définit si un élément peut s’agrandir",
+    "- `flex-shrink` : définit s’il peut se rétrécir",
+    "- `flex-basis` : taille initiale de l’élément",
+    "- `order` : change l’ordre d’apparition visuel (sans changer l’ordre HTML)",
+    
+    "Exemple :",
+    "`.element { flex: 1; }` → prend toute la place disponible",
+    
+    "💡 Astuce : vous pouvez aussi utiliser `flex-wrap: wrap;` sur le conteneur pour permettre aux éléments de passer à la ligne si l’espace manque.",
+    
+    "📱 Flexbox est particulièrement utile pour :",
+    "- Centrer un élément horizontalement ET verticalement",
+    "- Créer des barres de navigation adaptables",
+    "- Réorganiser des blocs de contenu selon la taille de l’écran",
+    "- Construire des grilles simples sans media queries complexes",
+    
+    "⚠️ Attention : Flexbox ne remplace pas complètement CSS Grid. Utilisez Flexbox pour l’agencement **d’éléments dans une ligne ou une colonne**, et Grid pour les **mises en page complexes** à deux dimensions.",
+    
+    "🔚 En résumé, Flexbox est un outil puissant et incontournable pour créer des interfaces modernes, élégantes et réactives. Sa simplicité de syntaxe et sa souplesse en font un allié précieux dans tous les projets web front-end."
+  ]
+}
+,
+  {
+  "title": "Découvrir fetch() pour les appels API",
+  "author": "Lenord louis",
+  "date": "2025-06-12",
+  "content": [
+    "La méthode `fetch()` est une interface native JavaScript permettant d’effectuer des requêtes HTTP (GET, POST, PUT, DELETE, etc.) vers des serveurs externes. Elle remplace l’ancienne API `XMLHttpRequest` en offrant une syntaxe plus moderne, basée sur les promesses.",
+    
+    "C’est l’un des outils essentiels pour récupérer ou envoyer des données depuis/vers une API dans les applications web dynamiques.",
+    
+    "📦 Exemple simple avec `.then()` :",
+    "`fetch('https://api.example.com/data')`",
+    "  `.then(response => response.json())`",
+    "  `.then(data => console.log(data))`",
+    "  `.catch(error => console.error('Erreur :', error));`",
+    
+    "Dans ce cas, `fetch()` renvoie une promesse qui se résout avec un objet `Response`. Il faut ensuite appeler `response.json()` (ou `.text()` / `.blob()` selon le type de données) pour lire le contenu de la réponse.",
+    
+    "✅ Version équivalente avec `async/await` (plus lisible) :",
+    "`async function chargerDonnees() {`",
+    "  `try {`",
+    "    `const reponse = await fetch('https://api.example.com/data');`",
+    "    `const data = await reponse.json();`",
+    "    `console.log(data);`",
+    "  } catch (erreur) {`",
+    "    `console.error('Erreur :', erreur);`",
+    "  }`",
+    "`}`",
+    
+    "🔐 Pour envoyer des données (POST), il faut ajouter une configuration supplémentaire avec la méthode, les en-têtes, et le corps :",
+    "`fetch('https://api.example.com/posts', {`",
+    "  `method: 'POST',`",
+    "  `headers: { 'Content-Type': 'application/json' },`",
+    "  `body: JSON.stringify({ titre: 'Article', contenu: 'Texte ici' })`",
+    "`})`",
+    "  `.then(res => res.json())`",
+    "  `.then(data => console.log('Créé :', data));`",
+    
+    "💡 Attention : `fetch()` ne considère pas une réponse HTTP 404 ou 500 comme une erreur par défaut. Il faut donc vérifier `response.ok` pour s’assurer du succès de la requête :",
+    "`if (!response.ok) { throw new Error('Erreur HTTP : ' + response.status); }`",
+    
+    "⚠️ Limitations à prendre en compte :",
+    "- `fetch()` est **asynchrone** et ne bloque pas le thread principal.",
+    "- Il ne rejette pas la promesse en cas d’erreur HTTP, seulement en cas de problème réseau ou d'échec total.",
+    "- Les appels `fetch()` sont soumis à la **politique de même origine (CORS)**. Vous devez configurer le serveur distant pour permettre les requêtes inter-domaines si nécessaire.",
+    
+    "🎯 En résumé, `fetch()` est aujourd’hui l’un des piliers du développement web moderne. Il est indispensable pour connecter vos applications à des API tierces ou internes, et permet de gérer de manière élégante les échanges de données côté client. Maîtriser `fetch()` est un passage obligé pour tout développeur JavaScript."
+  ]
+}
+,
+  {
+  "title": "Utiliser map(), filter() et reduce() en JS",
+  "author": "Marie Claire",
+  "date": "2025-06-10",
+  "content": [
+    "Les méthodes `map()`, `filter()` et `reduce()` sont trois fonctions fondamentales en JavaScript moderne pour le traitement des tableaux. Issues du paradigme de la programmation fonctionnelle, elles permettent de manipuler des listes de données de manière concise, expressive et sans effets de bord.",
+    
+    "🔹 `map()` : transforme chaque élément d’un tableau en appliquant une fonction sur chacun d’eux. Elle retourne un **nouveau tableau** de même longueur, sans modifier l’original.",
+    "Exemple :",
+    "`const nombres = [1, 2, 3, 4];`",
+    "`const carrés = nombres.map(n => n * n);` // `[1, 4, 9, 16]`",
+    "💡 `map()` est idéal pour convertir, reformater ou enrichir des données.",
+    
+    "🔹 `filter()` : sélectionne les éléments qui respectent une condition donnée. Elle retourne un **nouveau tableau**, contenant uniquement les éléments pour lesquels la fonction de rappel retourne `true`.",
+    "Exemple :",
+    "`const nombres = [10, 15, 20, 25];`",
+    "`const supérieursÀ20 = nombres.filter(n => n > 20);` // `[25]`",
+    "💡 `filter()` est souvent utilisée pour créer des sous-ensembles de données.",
+    
+    "🔹 `reduce()` : accumule les valeurs du tableau pour produire un **résultat unique** (somme, moyenne, objet combiné, etc.). Elle prend une fonction de rappel avec deux arguments (accumulateur, valeur courante) et une valeur initiale.",
+    "Exemple :",
+    "`const prix = [10, 20, 30];`",
+    "`const total = prix.reduce((acc, val) => acc + val, 0);` // `60`",
+    "💡 `reduce()` est très puissant mais demande plus de rigueur que `map()` ou `filter()`.",
+    
+    "📦 Exemple combiné : calculer la somme des carrés des nombres pairs :",
+    "`const nums = [1, 2, 3, 4, 5];`",
+    "`const resultat = nums`",
+    "  `.filter(n => n % 2 === 0)`",
+    "  `.map(n => n * n)`",
+    "  `.reduce((acc, val) => acc + val, 0);` // `20`",
+    
+    "✅ Avantages :",
+    "- Syntaxe courte et expressive",
+    "- Pas de mutation des données d’origine (immutabilité)",
+    "- Parfait pour la transformation de données (API, UI, calculs)",
+    
+    "⚠️ À éviter :",
+    "- Nester trop de fonctions sans lisibilité",
+    "- Utiliser `reduce()` à tort pour des cas simples (préférer `map()` + `filter()`)",
+    
+    "En résumé, maîtriser `map()`, `filter()` et `reduce()` vous donne un **énorme pouvoir de manipulation** de données en JavaScript. Ces méthodes sont essentielles dans le développement front-end moderne, que ce soit pour afficher des listes, transformer des réponses API, ou effectuer des calculs dynamiques sur le client."
+  ]
+}
+,
+ {
+  "title": "Créer un Dark Mode avec CSS et JS",
+  "author": "Jean Claude",
+  "date": "2025-06-20",
+  "content": [
+    "Le Dark Mode (ou mode sombre) est une fonctionnalité de plus en plus répandue dans les sites et applications modernes. Il consiste à afficher l'interface avec des couleurs sombres (texte clair sur fond foncé), ce qui améliore le confort visuel dans les environnements à faible luminosité, tout en économisant potentiellement la batterie sur les écrans OLED.",
+    
+    "💡 Le principe technique est simple : appliquer une classe CSS spéciale (`.dark-mode`) sur le `<body>` ou un conteneur principal, et y redéfinir les couleurs, arrière-plans, bordures et effets visuels.",
+    
+    "📄 Exemple CSS minimal :",
+    "`body.dark-mode {`",
+    "  `background-color: #121212;`",
+    "  `color: #f0f0f0;`",
+    "`}`",
+    
+    "Vous pouvez également ajuster les couleurs des boutons, des liens, des headers, etc. pour une cohérence globale. Il est courant d’utiliser des **variables CSS** pour faciliter les changements de thème.",
+    
+    "🔁 Pour basculer dynamiquement le thème, utilisez JavaScript :",
+    "`const btn = document.querySelector('#toggle-theme');`",
+    "`btn.addEventListener('click', () => {`",
+    "  `document.body.classList.toggle('dark-mode');`",
+    "`});`",
+    
+    "🧠 Pour que le thème choisi par l'utilisateur soit **conservé même après un rechargement ou une nouvelle visite**, utilisez `localStorage` pour mémoriser l'état :",
+    
+    "`// Récupérer le thème au chargement`",
+    "`if (localStorage.getItem('theme') === 'dark') {`",
+    "  `document.body.classList.add('dark-mode');`",
+    "`}`",
+    
+    "`// Appliquer et mémoriser au clic`",
+    "`btn.addEventListener('click', () => {`",
+    "  `document.body.classList.toggle('dark-mode');`",
+    "  `const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';`",
+    "  `localStorage.setItem('theme', theme);`",
+    "`});`",
+    
+    "🎨 Pour une meilleure expérience utilisateur, il est recommandé de :",
+    "- Ajouter une transition fluide entre les deux thèmes (`transition: background-color 0.3s`) ;",
+    "- Afficher une icône ou du texte qui change selon le thème (ex. 🌙 → ☀️) ;",
+    "- Respecter les préférences système avec `prefers-color-scheme` si souhaité (optionnel).",
+    
+    "📱 Le Dark Mode est particulièrement apprécié des utilisateurs mobiles ou nocturnes. Il donne également une **image moderne** et **professionnelle** à votre application.",
+    
+    "🔚 En résumé, implémenter un mode sombre en CSS et JavaScript est un excellent exercice pour renforcer vos compétences en DOM, en persistance des données avec `localStorage`, et en expérience utilisateur. C’est un petit détail qui peut faire une grande différence."
+  ]
+}
+,
+  {
+  "title": "Responsiveness avec media queries en CSS",
+  "author": "Thomas Edison",
+  "date": "2025-06-26",
+  "content": [
+    "Les media queries sont une fonctionnalité clé de CSS qui permet de créer des sites web **adaptatifs** (responsive) en modifiant les styles selon certaines conditions comme la largeur de l'écran, l’orientation, la résolution, etc.",
+    
+    "C’est l’un des piliers du responsive design, qui vise à offrir une **expérience optimale sur tous les appareils** : ordinateurs, tablettes, téléphones, et même téléviseurs connectés.",
+    
+    "📐 Syntaxe de base :",
+    "`@media (max-width: 768px) {`",
+    "  `body { font-size: 16px; }`",
+    "`}`",
+    "Dans cet exemple, le style s’applique uniquement si la largeur de l’écran est **inférieure ou égale à 768px**, typiquement sur tablettes et mobiles.",
+    
+    "📱 Exemples d’utilisations courantes :",
+    "- Adapter la taille de la police ou des images",
+    "- Réorganiser les blocs (passer de 3 colonnes à 1 colonne)",
+    "- Cacher ou afficher des éléments selon le support",
+    
+    "🧩 Exemple pratique : une grille de cartes",
+    "`.cartes { display: flex; gap: 1rem; }`",
+    "`@media (max-width: 600px) {`",
+    "  `.cartes { flex-direction: column; }`",
+    "`}`",
+    "➡️ Sur écran large : les cartes sont côte à côte ; sur mobile : elles s’empilent.",
+    
+    "🎨 Il est recommandé d’utiliser les **breakpoints standards** les plus utilisés :",
+    "- `max-width: 1200px` (grands écrans)",
+    "- `max-width: 992px` (ordinateurs portables)",
+    "- `max-width: 768px` (tablettes)",
+    "- `max-width: 576px` (mobiles)",
+    
+    "💡 Les media queries fonctionnent très bien avec des outils comme **Flexbox** et **CSS Grid**, qui facilitent le repositionnement dynamique des éléments. Le tout combiné permet de construire des interfaces fluides, qui s’adaptent naturellement à l’espace disponible.",
+    
+    "✅ Bonnes pratiques :",
+    "- Écrire du CSS **mobile first** : définir les styles pour les petits écrans, puis les adapter progressivement",
+    "- Tester son site sur différents appareils ou avec les outils de développement des navigateurs",
+    "- Limiter les effets trop complexes ou coûteux en performance sur mobile (animations lourdes, images trop grandes)",
+    
+    "🔚 En résumé, les media queries sont indispensables pour bâtir des sites modernes, élégants et accessibles sur tous types d’écrans. Savoir les utiliser correctement est un prérequis fondamental pour tout développeur front-end."
+  ]
+}
+
+]
